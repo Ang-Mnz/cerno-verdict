@@ -25,6 +25,8 @@ public:
 
 	void stop();
 
+	std::vector<std::filesystem::path> list_events() const;
+
 private:
     std::optional<MotionEvent> motion_event_;
     EventStorage storage_;

@@ -12,6 +12,8 @@ public:
 
     bool save(const MotionEvent& event);
 
+	std::vector<std::filesystem::path> list() const;
+
 private:
     StorageConfig config_;
 

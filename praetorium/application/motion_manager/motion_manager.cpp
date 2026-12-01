@@ -59,3 +59,8 @@ MotionState MotionManager::process(
 
     return MotionState::NONE;
 }
+
+std::vector<std::filesystem::path> MotionManager::list_events() const
+{
+    return storage_.list();
+}

@@ -6,11 +6,17 @@
 #include <cstdint>
 
 #include "communication_vigile/communication.hpp"
+#include "application/motion_manager/motion_manager.hpp"
 
 class HttpServer
 {
 public:
-    HttpServer(const std::string& host, std::uint16_t port, Communication& communication);
+    HttpServer(
+		const std::string& host,
+		std::uint16_t port,
+		Communication& communication,
+		MotionManager& motion_manager
+	);
     ~HttpServer();
 
     void start();
@@ -27,4 +33,5 @@ private:
     bool started_ = false;
 
 	Communication& communication_;
+	MotionManager& motion_manager_;
 };

@@ -122,3 +122,38 @@ void EventStorage::enforce_limit()
                   << std::endl;
     }
 }
+
+std::vector<std::filesystem::path> EventStorage::list() const
+{
+    std::vector<std::filesystem::path> images;
+
+    try
+    {
+        if (!std::filesystem::exists(config_.path_events))
+        {
+            return images;
+        }
+
+        for (const auto& entry :
+             std::filesystem::recursive_directory_iterator(config_.path_events))
+        {
+            if (entry.is_regular_file() &&
+                entry.path().extension() == ".jpg")
+            {
+                images.push_back(
+                    std::filesystem::relative(entry.path(), config_.path_events)
+                );
+            }
+        }
+
+        std::sort(images.begin(), images.end());
+    }
+    catch (const std::filesystem::filesystem_error& error)
+    {
+        std::cerr << "Erreur lecture des événements : "
+                  << error.what()
+                  << std::endl;
+    }
+
+    return images;
+}

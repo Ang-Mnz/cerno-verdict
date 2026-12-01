@@ -6,11 +6,13 @@
 HttpServer::HttpServer(
     const std::string& host,
     std::uint16_t port,
-    Communication& communication
+    Communication& communication,
+    MotionManager& motion_manager
 )
     : host_(host),
       port_(port),
-      communication_(communication)
+      communication_(communication),
+      motion_manager_(motion_manager)
 {
 }
 
@@ -70,6 +72,36 @@ void HttpServer::start()
             std::cerr << "Erreur pendant l'écoute HTTP\n";
         }
     });
+
+	// Récupération des événements enregistrés.
+	server_.Get("/events",
+		[this](const httplib::Request&, httplib::Response& response)
+	{
+		const auto events = motion_manager_.list_events();
+
+		std::ostringstream json;
+
+		json << R"({"events":[)";
+
+		for (std::size_t i = 0; i < events.size(); ++i)
+		{
+			const std::string image = events[i].generic_string();
+			const std::string id = events[i].stem().string();
+
+			if (i > 0)
+			{
+				json << ",";
+			}
+
+			json << R"({"id":")" << id
+				<< R"(","image":")" << image
+				<< R"("})";
+		}
+
+		json << "]}";
+
+		response.set_content(json.str(), "application/json");
+	});
 }
 
 void HttpServer::stop()

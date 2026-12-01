@@ -14,7 +14,7 @@ Application::Application(bool headless)
           config_.camera_controller_path
       	),
 		communication_(config_),
-		http_server_(config_.http_host, config_.http_port, communication_),
+		http_server_(config_.http_host, config_.http_port, communication_, motion_manager_),
 	  	display_(!headless)
 {
 }

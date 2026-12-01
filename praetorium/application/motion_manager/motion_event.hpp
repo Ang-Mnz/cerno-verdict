@@ -3,6 +3,7 @@
 #include <chrono>
 #include <string>
 #include <cstdint>
+#include <filesystem>
 
 #include <opencv2/opencv.hpp>
 
@@ -28,6 +29,8 @@ public:
 	std::string image_filename() const;
 
 	std::uint64_t id() const;
+
+	std::vector<std::filesystem::path> list_events() const;
 
 private:
 	std::uint64_t id_;
